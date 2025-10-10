@@ -4,7 +4,7 @@ export interface ValidationError {
 }
 
 export interface ErrorMessages {
-  errorMessages: ValidationError[];
+  errorsMessages: ValidationError[];
 }
 
 export type ValidateFn = (value: unknown) => string | undefined;

@@ -57,7 +57,7 @@ describe('Videos API body validation', () => {
           .expect(HttpStatus.BadRequest);
 
         expect(
-          response.body.errorMessages.find(
+          response.body.errorsMessages.find(
             (error: { field: string }) => error.field === field,
           )?.message,
         ).toBe(message);
@@ -84,6 +84,10 @@ describe('Videos API body validation', () => {
       ${'availableResolutions'} | ${[]}                         | ${'Required value'}
       ${'availableResolutions'} | ${['zsac']}                   | ${'Impossible resolution: zsac'}
       ${'availableResolutions'} | ${[Resolution.P1080, 'fail']} | ${'Impossible resolution: fail'}
+      ${'canBeDownloaded'}      | ${'null'}                     | ${'Invalid boolean'}
+      ${'canBeDownloaded'}      | ${null}                       | ${'Invalid boolean'}
+      ${'canBeDownloaded'}      | ${0}                          | ${'Invalid boolean'}
+      ${'canBeDownloaded'}      | ${[]}                         | ${'Invalid boolean'}
       ${'minAgeRestriction'}    | ${'null'}                     | ${'Invalid number'}
       ${'minAgeRestriction'}    | ${0}                          | ${'Min 1'}
       ${'minAgeRestriction'}    | ${19}                         | ${'Max 18'}
@@ -105,7 +109,7 @@ describe('Videos API body validation', () => {
           .expect(HttpStatus.BadRequest);
 
         expect(
-          response.body.errorMessages.find(
+          response.body.errorsMessages.find(
             (error: { field: string }) => error.field === field,
           )?.message,
         ).toBe(message);
